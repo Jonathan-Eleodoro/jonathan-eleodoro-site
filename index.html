@@ -6291,7 +6291,9 @@
   function aplicarZoom(){lbImg.style.transform='scale('+zoom+')';}
   function mostrar(){
     var f=atual[indice];if(!f)return;
-    var img=f.querySelector('img'),cap=f.querySelector('figcaption');
+    var img=f.tagName==='IMG'?f:f.querySelector('img');
+    var figCap=f.tagName==='IMG'?(f.closest?f.closest('figure'):null):f;
+    var cap=figCap?figCap.querySelector('figcaption'):null;
     lbImg.src=img?img.currentSrc||img.src:'';lbImg.alt=img?img.alt:'';
     lbCap.textContent=(cap?cap.textContent.trim():'')+'  ('+(indice+1)+' de '+atual.length+')';
     zoom=1;aplicarZoom();
@@ -6331,6 +6333,53 @@
     else if(e.key==='+'||e.key==='='){zoom=Math.min(4,zoom*1.3);aplicarZoom();}
     else if(e.key==='-'){zoom=Math.max(1,zoom/1.3);aplicarZoom();}
   });
+
+  /* Lightbox único de verdade: intercepta em captura os cliques que
+     abririam o diálogo antigo (foto ampliável, selo Ampliar, carrossel
+     e fotos de pilha), para nunca abrirem os dois ao mesmo tempo. */
+  document.addEventListener('click',function(e){
+    if(!e.target.closest)return;
+    var pilha=e.target.closest('.pilha-fotos');
+    if(pilha){
+      if(e.target.closest('.pilha-botao'))return;
+      e.preventDefault();e.stopPropagation();
+      var figs=Array.prototype.slice.call(pilha.querySelectorAll(':scope > figure'));
+      if(!pilha.classList.contains('aberta')){
+        var wrap=pilha.previousElementSibling;
+        var btn=wrap?wrap.querySelector('.pilha-botao'):null;
+        if(btn&&btn.getAttribute('aria-expanded')!=='true')btn.click();
+        else pilha.classList.add('aberta');
+        figs.forEach(function(f){f.setAttribute('tabindex','0');});
+        return;
+      }
+      var fig=e.target.closest('figure');
+      if(fig&&pilha.contains(fig))abrir(figs,figs.indexOf(fig));
+      return;
+    }
+    var selo=e.target.closest('.ampliar-dica');
+    var img=e.target.closest('img.ampliavel');
+    var janela=e.target.closest('#janela');
+    if(!selo&&!img&&!janela)return;
+    if(janela&&e.target.closest('.seta-car'))return;
+    var alvo=img,grupo=null;
+    if(janela){
+      grupo=Array.prototype.slice.call(janela.querySelectorAll('.slide img'));
+      if(!alvo||grupo.indexOf(alvo)<0){
+        alvo=grupo.filter(function(s){return s.offsetParent!==null;})[0]||grupo[0];
+      }
+    }else if(selo&&!alvo){
+      var caixa=selo.parentElement;
+      alvo=caixa?caixa.querySelector('img'):null;
+    }
+    if(!alvo)return;
+    e.preventDefault();e.stopPropagation();
+    if(!grupo){
+      var secao=alvo.closest('section');
+      grupo=secao?Array.prototype.slice.call(secao.querySelectorAll('img.ampliavel')):[alvo];
+      if(grupo.indexOf(alvo)<0)grupo=[alvo];
+    }
+    abrir(grupo,grupo.indexOf(alvo));
+  },true);
 
   /* Pilhas: 1º clique abre o todo; 2º clique numa foto amplia separada */
   document.querySelectorAll('.pilha-fotos').forEach(function(el){
