@@ -1322,8 +1322,12 @@ header, .sec, .cartao, .aba, .subaba, .atalho, .canal{transition:background-colo
                     -webkit-backdrop-filter:blur(16px) saturate(1.2);backdrop-filter:blur(16px) saturate(1.2);
                     border:1px solid var(--linha-forte);border-top:2px solid var(--ouro-claro);
                     box-shadow:0 28px 50px var(--sombra);padding:8px;
-                    max-height:min(72dvh,580px);overflow-y:auto;overscroll-behavior:contain}
+                    max-height:min(580px,calc(100dvh - 112px));overflow-y:auto;overscroll-behavior:contain;
+                    -webkit-overflow-scrolling:touch;touch-action:pan-y}
   .busca-resultados[hidden]{display:none}
+  @media(max-width:899px){
+    .busca-resultados{background:var(--cartao);-webkit-backdrop-filter:none;backdrop-filter:none}
+  }
   .res-grupo{margin:12px 12px 4px;font-size:13.5px;font-weight:700;letter-spacing:.04em;color:var(--ouro)}
   .res-grupo:first-child{margin-top:6px}
   .res-item{display:flex;align-items:center;gap:14px;width:100%;min-height:58px;
@@ -2601,6 +2605,7 @@ html[data-tema="noite"] .foot .marca img.mono-dia,html[data-tema="noite"] .assin
         <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.2"/><path d="M15.4 15.4 20.3 20.3"/></svg>
         <label class="sr-only" for="busca-topo-input">Buscar no site</label>
         <input id="busca-topo-input" type="search" name="busca-topo" maxlength="80" autocomplete="off"
+               autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="search"
                placeholder="Buscar texto, tema, serviço…" role="combobox" aria-expanded="false"
                aria-controls="busca-resultados" aria-autocomplete="list" />
         <button type="button" class="busca-topo-limpar" id="busca-topo-limpar"
@@ -5087,16 +5092,15 @@ html[data-tema="noite"] .foot .marca img.mono-dia,html[data-tema="noite"] .assin
     return art;
   }
   function filtradas(){
-    var termos = normalizar(arq.q).split(/\s+/).filter(Boolean);
+    var termos = termosDe(arq.q);
     var lista = PUBLICACOES.filter(function(pub){
       if (arq.tipo !== "todos" && pub[5] !== arq.tipo) return false;
       if (arq.tag && pub[7].indexOf(arq.tag) === -1) return false;
       if (!termos.length) return true;
-      var palheiro = normalizar([pub[0],pub[1],pub[2],pub[5],
+      return combina(termos, [pub[0],pub[1],pub[2],pub[5],
         pub[6] ? "semana " + pub[6] + " #" + pub[6] : "", pub[7].join(" "),
         livrosPub(pub).map(function(l){ return l[0] + " " + (l[1] || ""); }).join(" ")
         ].join(" "));
-      return termos.every(function(t){ return palheiro.indexOf(t) > -1; });
     });
     lista.sort(function(a,b){
       return arq.ordem === "recentes" ? (a[2] < b[2] ? 1 : -1) : (a[2] > b[2] ? 1 : -1);
@@ -5294,7 +5298,7 @@ html[data-tema="noite"] .foot .marca img.mono-dia,html[data-tema="noite"] .assin
     {s:"ic-musica", t:"Ouvir", d:"Oito playlists públicas", href:"#ouvir", principal:true,
      k:"ouvir musica spotify playlist cancoes louvor folk violao piano"},
     {s:"ic-citacao", t:"Citações", d:"Pascal, Machado, Arendt, Lewis…", href:"#citacoes", principal:true,
-     k:"citacoes frases pascal machado bonhoeffer kierkegaard chesterton agostinho lewis vozes"},
+     k:"citacoes frases fe pascal machado bonhoeffer kierkegaard chesterton agostinho lewis vozes"},
     {s:"ic-terminal", t:"Flow", d:"Linux se aprende praticando", href:"#linux-flow", principal:true,
      k:"linux flow terminal tecnologia projeto aprender"},
     {s:"ic-livro", t:"Escrita", d:"Ponderações, poemas, artigos", href:"#acervo", grupo:"escrita",
@@ -5340,6 +5344,32 @@ html[data-tema="noite"] .foot .marca img.mono-dia,html[data-tema="noite"] .assin
      k:"comentario comentar visitante participar"},
     {s:"ic-envelope", t:"Contato", d:"Canais oficiais e formulário", href:"#contato", principal:true,
      k:"contato email whatsapp telegram instagram youtube github falar escrever"},
+    {s:"ic-chave", t:"KryptoKey", d:"Cofre de senhas", href:"#kryptokey",
+     k:"kryptokey cofre senhas seguranca projeto"},
+    {s:"ic-musica", t:"Setlist", d:"Cifras e tons", href:"#setlist",
+     k:"setlist cifras cifra tom tons tocar violao repertorio"},
+    {s:"ic-pessoas", t:"Coral", d:"PIB Montenegro", href:"#coral",
+     k:"coral pib montenegro cantar ministerio louvor"},
+    {s:"ic-pessoas", t:"Família", d:"Fotos de família", href:"#familia",
+     k:"familia fotos casa parentes"},
+    {s:"ic-livro", t:"Devocionais", d:"Oração e Escritura", href:"#devocionais",
+     k:"devocionais devocional oracao escritura leitura diaria"},
+    {s:"ic-pena", t:"Poemas", d:"Poesia e literatura", href:"#poemas",
+     k:"poemas poema poesia literatura versos"},
+    {s:"ic-filme", t:"Vídeos", d:"Canal e registros", href:"#videos",
+     k:"videos video canal youtube assistir"},
+    {s:"ic-presenca", t:"Apresentações", d:"Registros ao vivo", href:"#apresentacoes",
+     k:"apresentacoes apresentacao registros vivo palco"},
+    {s:"ic-musica", t:"Composições", d:"Arranjos autorais", href:"#composicoes",
+     k:"composicoes composicao arranjos autorais musica"},
+    {s:"ic-livro", t:"Biografias", d:"Leituras de vidas", href:"#biografias",
+     k:"biografias biografia leituras vidas livros"},
+    {s:"ic-livro", t:"Resenhas", d:"Álbuns e leituras", href:"#resenhas",
+     k:"resenhas resenha albuns album leituras critica"},
+    {s:"ic-lapis", t:"Desenhos", d:"Arte sob encomenda", href:"#servico-desenhos",
+     k:"desenhos desenho arte encomenda servico"},
+    {s:"ic-microfone", t:"Palestras", d:"Convites e aulas", href:"#servico-palestras",
+     k:"palestras palestra convite aula seminario servico"},
     {s:"ic-livro", t:"Assinar", d:"As Ponderações por e-mail", href:"https://eleodoro7.substack.com", externo:true,
      k:"assinar substack email newsletter receber"}
   ];
@@ -5348,13 +5378,32 @@ html[data-tema="noite"] .foot .marca img.mono-dia,html[data-tema="noite"] .assin
   var buscaTopoLimpar = document.getElementById("busca-topo-limpar");
   var resultadosEl = document.getElementById("busca-resultados");
   var resItens = [], resAtivo = -1;
+  var ultimosDestinos = [], ultimasPubs = [];
 
+  function raizBusca(palavra){
+    if (palavra.length > 4 && /oes$/.test(palavra))
+      return palavra.slice(0, -3) + "ao";
+    if (palavra.length > 4 && /aes$/.test(palavra))
+      return palavra.slice(0, -3) + "ao";
+    if (palavra.length > 3 && /s$/.test(palavra) && !/ss$/.test(palavra))
+      return palavra.slice(0, -1);
+    return palavra;
+  }
+  function palavrasBusca(texto){
+    return normalizar(texto).replace(/[^a-z0-9]+/g, " ").split(/\s+/)
+      .filter(Boolean).map(raizBusca);
+  }
   function termosDe(q){
-    return normalizar(q).split(/\s+/).filter(Boolean);
+    return palavrasBusca(q);
   }
   function combina(termos, texto){
-    var palheiro = normalizar(texto);
-    return termos.every(function(t){ return palheiro.indexOf(t) > -1; });
+    var palavras = palavrasBusca(texto);
+    return termos.every(function(t){
+      return palavras.some(function(p){
+        return p === t || (t.length >= 3 && p.indexOf(t) === 0) ||
+               (t.length >= 5 && p.indexOf(t) > -1);
+      });
+    });
   }
   function pubsQueCombinam(termos){
     return PUBLICACOES.filter(function(pub){
@@ -5370,7 +5419,7 @@ html[data-tema="noite"] .foot .marca img.mono-dia,html[data-tema="noite"] .assin
     buscaTopoInput.removeAttribute("aria-activedescendant");
     resAtivo = -1;
   }
-  function marcarAtivo(idx){
+  function marcarAtivo(idx, rolar){
     resAtivo = idx;
     resItens.forEach(function(item, j){
       item.el.classList.toggle("ativo", j === idx);
@@ -5378,7 +5427,15 @@ html[data-tema="noite"] .foot .marca img.mono-dia,html[data-tema="noite"] .assin
     });
     if (idx >= 0){
       buscaTopoInput.setAttribute("aria-activedescendant", resItens[idx].el.id);
-      resItens[idx].el.scrollIntoView({block:"nearest"});
+      if (rolar){
+        var itemEl = resItens[idx].el;
+        var topoItem = itemEl.offsetTop;
+        var baseItem = topoItem + itemEl.offsetHeight;
+        if (topoItem < resultadosEl.scrollTop)
+          resultadosEl.scrollTop = topoItem - 8;
+        else if (baseItem > resultadosEl.scrollTop + resultadosEl.clientHeight)
+          resultadosEl.scrollTop = baseItem - resultadosEl.clientHeight + 8;
+      }
     } else {
       buscaTopoInput.removeAttribute("aria-activedescendant");
     }
@@ -5394,11 +5451,17 @@ html[data-tema="noite"] .foot .marca img.mono-dia,html[data-tema="noite"] .assin
     b.appendChild(simb);
     var txt = el("span", "res-txt");
     txt.appendChild(el("span", "res-titulo", titulo));
-    if (dica) b.setAttribute("aria-label", titulo + " — " + dica);
+    if (dica){
+      txt.appendChild(el("span", "res-dica", dica));
+      b.setAttribute("aria-label", titulo + " — " + dica);
+    }
     b.appendChild(txt);
     var item = {el:b, acao:acao};
     b.addEventListener("click", function(){ acao(); });
-    b.addEventListener("mouseenter", function(){ marcarAtivo(resItens.indexOf(item)); });
+    b.addEventListener("mouseenter", function(){
+      if (window.matchMedia("(hover:hover)").matches)
+        marcarAtivo(resItens.indexOf(item), false);
+    });
     resItens.push(item);
     return b;
   }
@@ -5444,6 +5507,20 @@ html[data-tema="noite"] .foot .marca img.mono-dia,html[data-tema="noite"] .assin
       ? DESTINOS.filter(function(d){ return combina(termos, d.t + " " + d.d + " " + d.k); })
       : DESTINOS.filter(function(d){ return d.principal; });
     var pubs = termos.length ? pubsQueCombinam(termos) : [];
+    if (termos.length){
+      var qJunta = termos.join(" ");
+      destinos = destinos.slice().sort(function(a, b){
+        function nota(d){
+          var titulo = palavrasBusca(d.t).join(" ");
+          if (titulo === qJunta) return 0;
+          if (titulo.indexOf(qJunta) === 0) return 1;
+          if (combina(termos, d.t)) return 2;
+          return 3;
+        }
+        return nota(a) - nota(b);
+      });
+    }
+    ultimosDestinos = destinos; ultimasPubs = pubs;
     if (!destinos.length && !pubs.length){
       resultadosEl.appendChild(el("p", "res-vazio",
         "Nada com esse nome por aqui. Tente um tema, como fé, música ou Linux."));
@@ -5471,9 +5548,17 @@ html[data-tema="noite"] .foot .marca img.mono-dia,html[data-tema="noite"] .assin
     buscaTopoInput.removeAttribute("aria-activedescendant");
   }
   buscaTopoInput.addEventListener("focus", mostrarResultados);
+  buscaTopoInput.addEventListener("click", function(){
+    if (resultadosEl.hidden) mostrarResultados();
+  });
+  var quadroBusca = 0;
   buscaTopoInput.addEventListener("input", function(){
     buscaTopoLimpar.hidden = !buscaTopoInput.value;
-    mostrarResultados();
+    if (quadroBusca) return;
+    quadroBusca = requestAnimationFrame(function(){
+      quadroBusca = 0;
+      mostrarResultados();
+    });
   });
   buscaTopoInput.addEventListener("keydown", function(e){
     if (e.key === "ArrowDown" || e.key === "ArrowUp"){
@@ -5481,7 +5566,7 @@ html[data-tema="noite"] .foot .marca img.mono-dia,html[data-tema="noite"] .assin
       if (resultadosEl.hidden){ mostrarResultados(); return; }
       if (!resItens.length) return;
       var passo = e.key === "ArrowDown" ? 1 : -1;
-      marcarAtivo((resAtivo + passo + resItens.length) % resItens.length);
+      marcarAtivo((resAtivo + passo + resItens.length) % resItens.length, true);
     } else if (e.key === "Escape"){
       fecharResultados();
     }
@@ -5489,7 +5574,16 @@ html[data-tema="noite"] .foot .marca img.mono-dia,html[data-tema="noite"] .assin
   buscaTopoForm.addEventListener("submit", function(e){
     e.preventDefault();
     if (resAtivo >= 0 && resItens[resAtivo]) resItens[resAtivo].acao();
-    else if (buscaTopoInput.value.trim()) aplicarNoArquivo();
+    else if (buscaTopoInput.value.trim()){
+      var qNorm = palavrasBusca(buscaTopoInput.value).join(" ");
+      var exato = ultimosDestinos.filter(function(d){
+        return palavrasBusca(d.t).join(" ") === qNorm;
+      })[0];
+      if (exato) irParaDestino(exato);
+      else if (!ultimasPubs.length && ultimosDestinos.length)
+        irParaDestino(ultimosDestinos[0]);
+      else aplicarNoArquivo();
+    }
     else if (resItens.length) resItens[0].acao();
   });
   buscaTopoLimpar.addEventListener("click", function(){
@@ -5499,6 +5593,7 @@ html[data-tema="noite"] .foot .marca img.mono-dia,html[data-tema="noite"] .assin
       arq.q = ""; renderizarArquivo();
     }
     buscaTopoInput.focus();
+    mostrarResultados();
   });
   document.addEventListener("click", function(e){
     if (!e.target.closest(".busca-topo")) fecharResultados();
