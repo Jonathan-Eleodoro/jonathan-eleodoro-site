@@ -2282,6 +2282,13 @@ header, .sec, .cartao, .aba, .subaba, .atalho, .canal{transition:background-colo
   @media(max-width:899px){.simbolos{grid-template-columns:repeat(6,1fr)!important}
     .simbolo span{font-size:10.5px!important}}
 
+    /* contraste forçado do sistema: controles e estados não somem */
+    @media (forced-colors:active){
+      button,input,select,textarea,summary{border:1px solid ButtonText!important}
+      [aria-pressed="true"],[aria-selected="true"],[aria-current="true"]{outline:2px solid Highlight!important;outline-offset:-2px}
+      :focus-visible{outline:2px solid Highlight!important;outline-offset:2px}
+    }
+
 /* Pilhas de fotos — regra de Jonathan, 17/12/2026: nada de imagem solta;
    fotos empilhadas por tema, reveladas com clique ou ao passar o mouse. */
 .pilha-botao{display:inline-flex;align-items:center;gap:8px;margin:18px auto 4px;
@@ -3224,7 +3231,7 @@ html[data-tema="noite"] .foot .marca img.mono-dia,html[data-tema="noite"] .assin
       </div>
       <ol class="percurso rev">
         <li class="passo-playlist" data-player>
-          <div class="passo-foto"><img src="https://image-cdn-fa.spotifycdn.com/image/ab67706c0000da84e1468404ad6a2bf5057b8c33" alt="Capa da playlist Spirituality &amp; Reflection no Spotify" loading="lazy" width="300" height="300" decoding="async" />
+          <div class="passo-foto"><img src="https://image-cdn-fa.spotifycdn.com/image/ab67706c0000da84e1468404ad6a2bf5057b8c33" alt="Capa da playlist Spirituality &amp; Reflection no Spotify" loading="lazy" width="300" height="300" decoding="async" referrerpolicy="no-referrer" />
             <span class="passo-num" aria-hidden="true">i.</span></div>
           <div class="passo-corpo">
             <p class="passo-clima">Reflexão</p>
@@ -3240,7 +3247,7 @@ html[data-tema="noite"] .foot .marca img.mono-dia,html[data-tema="noite"] .assin
           </div>
         </li>
         <li class="passo-playlist" data-player>
-          <div class="passo-foto"><img src="https://image-cdn-ak.spotifycdn.com/image/ab67706c0000da84824d4d69626257fa4093fa15" alt="Capa da playlist Relaxing &amp; Folk no Spotify" loading="lazy" width="300" height="300" decoding="async" />
+          <div class="passo-foto"><img src="https://image-cdn-ak.spotifycdn.com/image/ab67706c0000da84824d4d69626257fa4093fa15" alt="Capa da playlist Relaxing &amp; Folk no Spotify" loading="lazy" width="300" height="300" decoding="async" referrerpolicy="no-referrer" />
             <span class="passo-num" aria-hidden="true">ii.</span></div>
           <div class="passo-corpo">
             <p class="passo-clima">Estrada</p>
@@ -3256,7 +3263,7 @@ html[data-tema="noite"] .foot .marca img.mono-dia,html[data-tema="noite"] .assin
           </div>
         </li>
         <li class="passo-playlist" data-player>
-          <div class="passo-foto"><img src="https://image-cdn-fa.spotifycdn.com/image/ab67706c0000da840cfa1013c93419d051a56da4" alt="Capa da playlist HOPE Songs no Spotify" loading="lazy" width="300" height="300" decoding="async" />
+          <div class="passo-foto"><img src="https://image-cdn-fa.spotifycdn.com/image/ab67706c0000da840cfa1013c93419d051a56da4" alt="Capa da playlist HOPE Songs no Spotify" loading="lazy" width="300" height="300" decoding="async" referrerpolicy="no-referrer" />
             <span class="passo-num" aria-hidden="true">iii.</span></div>
           <div class="passo-corpo">
             <p class="passo-clima">Comunidade</p>
@@ -3272,7 +3279,7 @@ html[data-tema="noite"] .foot .marca img.mono-dia,html[data-tema="noite"] .assin
           </div>
         </li>
         <li class="passo-playlist" data-player>
-          <div class="passo-foto"><img src="https://image-cdn-ak.spotifycdn.com/image/ab67706c0000da84596030a9f54d69de113feefa" alt="Capa da playlist Surfing &amp; Beach no Spotify" loading="lazy" width="300" height="300" decoding="async" />
+          <div class="passo-foto"><img src="https://image-cdn-ak.spotifycdn.com/image/ab67706c0000da84596030a9f54d69de113feefa" alt="Capa da playlist Surfing &amp; Beach no Spotify" loading="lazy" width="300" height="300" decoding="async" referrerpolicy="no-referrer" />
             <span class="passo-num" aria-hidden="true">iv.</span></div>
           <div class="passo-corpo">
             <p class="passo-clima">Mar</p>
@@ -3288,7 +3295,7 @@ html[data-tema="noite"] .foot .marca img.mono-dia,html[data-tema="noite"] .assin
           </div>
         </li>
         <li class="passo-playlist" data-player>
-          <div class="passo-foto"><img src="https://image-cdn-fa.spotifycdn.com/image/ab67706c0000da8419b4d3cc73c32b4fe0fbca54" alt="Capa da playlist Soul &amp; Trap no Spotify" loading="lazy" width="300" height="300" decoding="async" />
+          <div class="passo-foto"><img src="https://image-cdn-fa.spotifycdn.com/image/ab67706c0000da8419b4d3cc73c32b4fe0fbca54" alt="Capa da playlist Soul &amp; Trap no Spotify" loading="lazy" width="300" height="300" decoding="async" referrerpolicy="no-referrer" />
             <span class="passo-num" aria-hidden="true">v.</span></div>
           <div class="passo-corpo">
             <p class="passo-clima">Noite</p>
@@ -3304,7 +3311,7 @@ html[data-tema="noite"] .foot .marca img.mono-dia,html[data-tema="noite"] .assin
           </div>
         </li>
         <li class="passo-playlist" data-player>
-          <div class="passo-foto"><img src="https://image-cdn-fa.spotifycdn.com/image/ab67706c0000da84d9ebf4c5bf505015c2a42f81" alt="Capa da playlist Rock &amp; Alternative no Spotify" loading="lazy" width="300" height="300" decoding="async" />
+          <div class="passo-foto"><img src="https://image-cdn-fa.spotifycdn.com/image/ab67706c0000da84d9ebf4c5bf505015c2a42f81" alt="Capa da playlist Rock &amp; Alternative no Spotify" loading="lazy" width="300" height="300" decoding="async" referrerpolicy="no-referrer" />
             <span class="passo-num" aria-hidden="true">vi.</span></div>
           <div class="passo-corpo">
             <p class="passo-clima">Energia</p>
@@ -3320,7 +3327,7 @@ html[data-tema="noite"] .foot .marca img.mono-dia,html[data-tema="noite"] .assin
           </div>
         </li>
         <li class="passo-playlist" data-player>
-          <div class="passo-foto"><img src="https://image-cdn-ak.spotifycdn.com/image/ab67706c0000da84b944deee21aceda857f1cfd6" alt="Capa da playlist Brasilidade &amp; Samba no Spotify" loading="lazy" width="300" height="300" decoding="async" />
+          <div class="passo-foto"><img src="https://image-cdn-ak.spotifycdn.com/image/ab67706c0000da84b944deee21aceda857f1cfd6" alt="Capa da playlist Brasilidade &amp; Samba no Spotify" loading="lazy" width="300" height="300" decoding="async" referrerpolicy="no-referrer" />
             <span class="passo-num" aria-hidden="true">vii.</span></div>
           <div class="passo-corpo">
             <p class="passo-clima">Brasil</p>
@@ -3336,7 +3343,7 @@ html[data-tema="noite"] .foot .marca img.mono-dia,html[data-tema="noite"] .assin
           </div>
         </li>
         <li class="passo-playlist" data-player>
-          <div class="passo-foto"><img src="https://image-cdn-fa.spotifycdn.com/image/ab67706c0000da841ccf4efb51ea701182ae97ee" alt="Capa da playlist Classics &amp; Themes no Spotify" loading="lazy" width="300" height="300" decoding="async" />
+          <div class="passo-foto"><img src="https://image-cdn-fa.spotifycdn.com/image/ab67706c0000da841ccf4efb51ea701182ae97ee" alt="Capa da playlist Classics &amp; Themes no Spotify" loading="lazy" width="300" height="300" decoding="async" referrerpolicy="no-referrer" />
             <span class="passo-num" aria-hidden="true">viii.</span></div>
           <div class="passo-corpo">
             <p class="passo-clima">Clássicos</p>
@@ -3660,9 +3667,9 @@ html[data-tema="noite"] .foot .marca img.mono-dia,html[data-tema="noite"] .assin
           <option value="todos">Todos</option><option value="louvor">Louvor</option>
           <option value="folk">Folk</option><option value="mpb">MPB</option><option value="rock">Rock</option>
         </select></label>
-        <button type="button" id="tom-menos" aria-label="Diminuir meio tom" aria-label="Descer meio tom">−</button>
+        <button type="button" id="tom-menos" aria-label="Descer meio tom">−</button>
         <span class="setlist-tom" id="tom-atual" aria-live="polite">Tom: G</span>
-        <button type="button" id="tom-mais" aria-label="Aumentar meio tom" aria-label="Subir meio tom">+</button>
+        <button type="button" id="tom-mais" aria-label="Subir meio tom">+</button>
         <button type="button" id="tom-reset" aria-label="Voltar ao tom original">Original</button>
       </div>
       <div class="cifra rev" data-genero="louvor"><pre id="cifra-demo" aria-label="Cifra de demonstração com transposição"></pre></div>
