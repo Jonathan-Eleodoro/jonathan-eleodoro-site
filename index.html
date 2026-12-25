@@ -4328,7 +4328,18 @@ html[data-tema="noite"] .foot .marca img.mono-dia,html[data-tema="noite"] .assin
   sincronizarTema();
 
   /* abas pelo teclado: setas, Home e End movem e ativam, no padrão de tablist */
+  /* tabindex itinerante: só a aba ativa entra na ordem do Tab;
+     as demais se alcançam pelas setas, no padrão de tablist */
+  function sincronizarAbas(lista){
+    lista.querySelectorAll('[role="tab"]').forEach(function(a){
+      a.tabIndex = a.getAttribute("aria-selected") === "true" ? 0 : -1;
+    });
+  }
   document.querySelectorAll('[role="tablist"]').forEach(function(lista){
+    sincronizarAbas(lista);
+    lista.addEventListener("click", function(){
+      setTimeout(function(){ sincronizarAbas(lista); }, 0);
+    });
     lista.addEventListener("keydown", function(e){
       if (["ArrowLeft","ArrowRight","Home","End"].indexOf(e.key) < 0) return;
       var abas = Array.prototype.slice.call(lista.querySelectorAll('[role="tab"]'));
@@ -4511,6 +4522,10 @@ html[data-tema="noite"] .foot .marca img.mono-dia,html[data-tema="noite"] .assin
     slidesEl.forEach(function(sl, j){
       var dist = Math.min(Math.abs(j - atual), slides - Math.abs(j - atual));
       sl.classList.toggle("longe", dist > 1);
+      /* só o slide em tela existe para leitor de tela, como nas citações */
+      var ativo = j === atual;
+      sl.setAttribute("aria-hidden", ativo ? "false" : "true");
+      if ("inert" in sl) sl.inert = !ativo;
     });
   }
   function ir(idx){
@@ -4582,6 +4597,11 @@ html[data-tema="noite"] .foot .marca img.mono-dia,html[data-tema="noite"] .assin
   });
   carrossel.addEventListener("mouseenter", parar);
   carrossel.addEventListener("mouseleave", reiniciar);
+  /* teclado dentro do carrossel também pausa o avanço automático */
+  carrossel.addEventListener("focusin", parar);
+  carrossel.addEventListener("focusout", function(e){
+    if (!carrossel.contains(e.relatedTarget)) reiniciar();
+  });
   pintarVizinhos();
 
 
@@ -6275,7 +6295,16 @@ html[data-tema="noite"] .foot .marca img.mono-dia,html[data-tema="noite"] .assin
   lb.addEventListener('touchend',function(){pinca=0;});
   document.addEventListener('keydown',function(e){
     if(!lb.classList.contains('aberto'))return;
-    if(e.key==='Escape')fechar();
+    if(e.key==='Tab'){
+      /* modal de verdade: o Tab circula só pelos botões da foto ampliada */
+      var botoes=Array.prototype.slice.call(lb.querySelectorAll('button'));
+      if(!botoes.length)return;
+      var primeiro=botoes[0],ultimo=botoes[botoes.length-1];
+      if(e.shiftKey&&document.activeElement===primeiro){e.preventDefault();ultimo.focus();}
+      else if(!e.shiftKey&&document.activeElement===ultimo){e.preventDefault();primeiro.focus();}
+      else if(botoes.indexOf(document.activeElement)<0){e.preventDefault();primeiro.focus();}
+    }
+    else if(e.key==='Escape')fechar();
     else if(e.key==='ArrowLeft'){indice=(indice-1+atual.length)%atual.length;mostrar();}
     else if(e.key==='ArrowRight'){indice=(indice+1)%atual.length;mostrar();}
     else if(e.key==='+'||e.key==='='){zoom=Math.min(4,zoom*1.3);aplicarZoom();}
