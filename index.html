@@ -6193,8 +6193,9 @@ html[data-tema="noite"] .foot .marca img.mono-dia,html[data-tema="noite"] .assin
     if(classeExtra)el.classList.add(classeExtra);
     figs.forEach(function(f,i){
       var img=f.querySelector('img');
-      if(img&&i<3){img.setAttribute('loading','eager');if(i===0)img.setAttribute('fetchpriority','high');}
-      else if(img&&!img.getAttribute('loading'))img.setAttribute('loading','lazy');
+      /* pilhas ficam abaixo da abertura: lazy sempre, sem disputar
+         prioridade com a foto principal (antes: 3 eager + 1 high por pilha) */
+      if(img){img.setAttribute('loading','lazy');img.removeAttribute('fetchpriority');}
       if(img&&!img.getAttribute('decoding'))img.setAttribute('decoding','async');
     });
     var wrap=document.createElement('span');wrap.className='pilha-rotulo';
@@ -6363,6 +6364,7 @@ html[data-tema="noite"] .foot .marca img.mono-dia,html[data-tema="noite"] .assin
     var figs=Array.prototype.slice.call(el.querySelectorAll(':scope > figure'));
     if(!figs.length)return;
     var selo=document.createElement('span');selo.className='pilha-contagem';
+    selo.setAttribute('aria-hidden','true');
     selo.textContent='+'+(figs.length-1);
     el.appendChild(selo);
     el.setAttribute('aria-label','Pilha com '+figs.length+' fotos. Toque para ver todas.');
@@ -6390,6 +6392,21 @@ html[data-tema="noite"] .foot .marca img.mono-dia,html[data-tema="noite"] .assin
       var fig=e.target.closest?e.target.closest('figure'):null;
       if(fig&&(e.key==='Enter'||e.key===' ')){e.preventDefault();abrir(figs,figs.indexOf(fig));}
     });
+    /* pilha fechada: fotos fora da leitura de tela e do teclado, como
+       ja acontece com os slides inativos dos carrosseis; o botao Ver
+       (com a contagem) e a porta de entrada. Observer cobre todos os
+       caminhos de abrir/recolher (clique, botao e Escape). */
+    function sincronizarPilha(){
+      var aberta=el.classList.contains('aberta');
+      figs.forEach(function(f){
+        f.setAttribute('tabindex',aberta?'0':'-1');
+        if(aberta){f.removeAttribute('aria-hidden');if('inert' in f)f.inert=false;}
+        else{f.setAttribute('aria-hidden','true');if('inert' in f)f.inert=true;}
+      });
+    }
+    sincronizarPilha();
+    if(window.MutationObserver)
+      new MutationObserver(sincronizarPilha).observe(el,{attributes:true,attributeFilter:['class']});
     /* manter tabindex coerente ao recolher pelo botão */
     var wrap2=el.closest('.pilha-envolucro')||el.previousElementSibling;
     var btn2=wrap2?wrap2.querySelector('.pilha-botao'):null;
@@ -6397,6 +6414,15 @@ html[data-tema="noite"] .foot .marca img.mono-dia,html[data-tema="noite"] .assin
       var aberta=el.classList.contains('aberta');
       figs.forEach(function(f){f.setAttribute('tabindex',aberta?'0':'-1');});
     });
+  });
+
+  /* Links que abrem em nova aba avisam no nome acessivel; os de previa
+     ficam de fora porque abrem o dialogo de leitura, nao uma aba. */
+  document.querySelectorAll('a[target="_blank"]:not([data-previa])').forEach(function(a){
+    var rotulo=a.getAttribute('aria-label');
+    if(rotulo){if(rotulo.indexOf('nova aba')<0)a.setAttribute('aria-label',rotulo+' (abre em nova aba)');}
+    else{var aviso=document.createElement('span');aviso.className='sr-only';
+      aviso.textContent=' (abre em nova aba)';a.appendChild(aviso);}
   });
 
   /* Cartões de texto trazem a própria foto no HTML, escolhida pelo conteúdo de cada campo. */
