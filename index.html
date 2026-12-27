@@ -2585,6 +2585,14 @@ html[data-tema="noite"] .foot .marca img.mono-dia,html[data-tema="noite"] .assin
   .pilha-fotos>figure{transition:none!important;animation:none!important}
 }
 </style>
+<style id="revisao-diaria-20261227">
+  /* Revisão diária 27/12/2026: toque sem atraso nem zoom acidental de
+     toque duplo nos controles (a pinça para ampliar segue livre) e
+     alvos de toque de pelo menos 44px nas tags, filtros, temas e
+     botão das pilhas. */
+  a,button,summary,input,select,textarea,label{touch-action:manipulation}
+  .pub-tag,.filtro-tipo,.arquivo .temas summary,.pilha-botao{min-height:44px}
+</style>
 </head>
 <body>
 <a class="pular-conteudo" href="#conteudo">Pular</a>
@@ -3592,42 +3600,42 @@ html[data-tema="noite"] .foot .marca img.mono-dia,html[data-tema="noite"] .assin
         <article class="servico"><span class="n">i.</span>
           <div id="servico-sites"><h3>Sites</h3>
             <p>Sites para <strong>pessoas, igrejas e projetos</strong> reunirem o que fazem num lugar só, com cara própria. Este espaço e o <a href="https://linux-flow-ap2.pages.dev/" target="_blank" rel="noopener noreferrer">Linux Flow</a> são a prova.</p>
-            <a class="pedir" href="#contato" data-servico="Sites" data-msg="Olá, Jonathan. Quero conversar sobre a criação de um site.">Pedir</a></div></article>
+            <a class="pedir" href="#contato" data-servico="Sites" aria-label="Pedir — Sites" data-msg="Olá, Jonathan. Quero conversar sobre a criação de um site.">Pedir</a></div></article>
 
         <article class="servico"><span class="n">ii.</span>
           <div id="servico-revisoes"><h3>Revisões textuais</h3>
             <p>Apoio à <strong>escrita e à estrutura de sermões</strong> e conferência ortográfica: a ideia é sua, eu ajudo a dar forma e clareza.</p>
-            <a class="pedir" href="#contato" data-servico="Textos" data-msg="Olá, Jonathan. Preciso de ajuda com um texto.">Pedir</a></div></article>
+            <a class="pedir" href="#contato" data-servico="Textos" aria-label="Pedir — Textos" data-msg="Olá, Jonathan. Preciso de ajuda com um texto.">Pedir</a></div></article>
 
         <article class="servico"><span class="n">iii.</span>
           <div id="servico-traducoes"><h3>Traduções</h3>
             <p>Ajuda em <strong>traduções do inglês</strong> — textos e materiais de estudo, com cuidado pelo sentido e pelo tom.</p>
-            <a class="pedir" href="#contato" data-servico="Traduções" data-msg="Olá, Jonathan. Preciso de ajuda com uma tradução do inglês.">Pedir</a></div></article>
+            <a class="pedir" href="#contato" data-servico="Traduções" aria-label="Pedir — Traduções" data-msg="Olá, Jonathan. Preciso de ajuda com uma tradução do inglês.">Pedir</a></div></article>
 
         <article class="servico"><span class="n">iv.</span>
           <div id="servico-palestras"><h3>Palestras e conferências</h3>
             <p><strong>Conferências, simpósios e seminários</strong> e aulas como professor visitante: teologia, vida da igreja, música e tecnologia.</p>
-            <a class="pedir" href="#contato" data-servico="Conferências" data-msg="Olá, Jonathan. Quero fazer um convite para uma conferência, seminário ou aula.">Convidar</a></div></article>
+            <a class="pedir" href="#contato" data-servico="Conferências" aria-label="Convidar — Conferências" data-msg="Olá, Jonathan. Quero fazer um convite para uma conferência, seminário ou aula.">Convidar</a></div></article>
 
         <article class="servico"><span class="n">v.</span>
           <div id="servico-pregacoes"><h3>Pregações</h3>
             <p><strong>Pregações e ministrações</strong> sobre convergência, vida carismática e vida no Espírito, com sobriedade e respeito pela casa que recebe.</p>
-            <a class="pedir" href="#contato" data-servico="Pregações" data-msg="Olá, Jonathan. Quero fazer um convite para uma pregação ou ministração.">Convidar</a></div></article>
+            <a class="pedir" href="#contato" data-servico="Pregações" aria-label="Convidar — Pregações" data-msg="Olá, Jonathan. Quero fazer um convite para uma pregação ou ministração.">Convidar</a></div></article>
 
         <article class="servico"><span class="n">vi.</span>
           <div id="servico-arranjos"><h3>Arranjos</h3>
             <p>Ajuda com <strong>arranjos musicais</strong> para louvor e apresentações, desenhados para a formação que você tem.</p>
-            <a class="pedir" href="#contato" data-servico="Arranjos" data-msg="Olá, Jonathan. Preciso de ajuda com um arranjo musical.">Pedir</a></div></article>
+            <a class="pedir" href="#contato" data-servico="Arranjos" aria-label="Pedir — Arranjos" data-msg="Olá, Jonathan. Preciso de ajuda com um arranjo musical.">Pedir</a></div></article>
 
         <article class="servico"><span class="n">vii.</span>
           <div id="servico-desenhos"><h3>Desenhos</h3>
             <p>Desenho e arte visual sob encomenda, no mesmo cuidado de composição deste espaço.</p>
-            <a class="pedir" href="#contato" data-servico="Desenhos" data-msg="Olá, Jonathan. Quero conversar sobre um desenho.">Pedir</a></div></article>
+            <a class="pedir" href="#contato" data-servico="Desenhos" aria-label="Pedir — Desenhos" data-msg="Olá, Jonathan. Quero conversar sobre um desenho.">Pedir</a></div></article>
 
         <article class="servico"><span class="n">viii.</span>
           <div id="servico-suporte"><h3>Suporte</h3>
             <p><strong>Organização e manutenção de desktops domésticos</strong>: computador em ordem, rápido e seguro.</p>
-            <a class="pedir" href="#contato" data-servico="Suporte" data-msg="Olá, Jonathan. Preciso de ajuda com o meu desktop.">Pedir</a></div></article>
+            <a class="pedir" href="#contato" data-servico="Suporte" aria-label="Pedir — Suporte" data-msg="Olá, Jonathan. Preciso de ajuda com o meu desktop.">Pedir</a></div></article>
       </div>
 
       <p class="fecho rev">Não achou o que procurava? Escreva do mesmo jeito.</p>
