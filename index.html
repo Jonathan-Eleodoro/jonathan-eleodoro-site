@@ -2593,6 +2593,26 @@ html[data-tema="noite"] .foot .marca img.mono-dia,html[data-tema="noite"] .assin
   a,button,summary,input,select,textarea,label{touch-action:manipulation}
   .pub-tag,.filtro-tipo,.arquivo .temas summary,.pilha-botao{min-height:44px}
 </style>
+<style id="revisao-diaria-20261228">
+  /* Revisão diária 28/12/2026:
+     1) hidden sempre esconde — sem isto, o display:inline-flex de .btn
+        vencia o hidden e o botão "Mais" do arquivo ficava visível e
+        clicável mesmo sem publicações restantes;
+     2) alvos de toque de 44px nos controles que restavam abaixo disso
+        (tags dos cartões, ordem do arquivo, link da citação, selo
+        Ampliar) e nos filtros do arquivo, cuja regra mais específica
+        de 42px vencia o ajuste de 27/12;
+     3) quem pede mais contraste no sistema ganha texto secundário,
+        linhas e foco reforçados; o padrão não muda. */
+  [hidden]{display:none!important}
+  .tag,.arquivo .filtro-tipo,.arquivo #arquivo-ordem,.cit-link,.ampliar-dica{min-height:44px}
+  @media (prefers-contrast:more){
+    :root{--tinta2:#2c3d52;--linha:#b39d6d;--linha-forte:#7d6435;--ouro:#5f450c}
+    html[data-tema="noite"]{--tinta2:#e6dcc2;--linha:#4a648c;--linha-forte:#c2a468;--ouro:#eccf92}
+    :focus-visible{outline-width:4px}
+    .tag,.pub-tag{text-decoration-style:solid}
+  }
+</style>
 </head>
 <body>
 <a class="pular-conteudo" href="#conteudo">Pular</a>
