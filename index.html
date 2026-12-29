@@ -2613,6 +2613,13 @@ html[data-tema="noite"] .foot .marca img.mono-dia,html[data-tema="noite"] .assin
     .tag,.pub-tag{text-decoration-style:solid}
   }
 </style>
+<style id="revisao-diaria-20261229">
+  /* Revis\u00e3o di\u00e1ria 29/12/2026: interruptor das prefer\u00eancias de
+     cookies com alvo de toque de 44px de altura, sem mudar o
+     trilho visual de 36px. */
+  .interruptor{height:44px}
+  .interruptor .trilho-int{top:4px;bottom:4px}
+</style>
 </head>
 <body>
 <a class="pular-conteudo" href="#conteudo">Pular</a>
@@ -5592,6 +5599,7 @@ html[data-tema="noite"] .foot .marca img.mono-dia,html[data-tema="noite"] .assin
     b.type = "button";
     b.id = "res-item-" + resItens.length;
     b.setAttribute("role", "option");
+    b.tabIndex = -1; /* foco fica no campo da busca; setas movem o ativo */
     b.setAttribute("aria-selected", "false");
     var simb = el("span", "res-simbolo");
     simb.appendChild(iconeSvg(simbolo));
@@ -6122,7 +6130,7 @@ html[data-tema="noite"] .foot .marca img.mono-dia,html[data-tema="noite"] .assin
     clearTimeout(temporizador);
     temporizador = setTimeout(function(){ if (!abertoPara) painel.hidden = true; }, 300);
   }
-  function abrir(botao){
+  function abrir(botao, focarPrimeiro){
     var itens = mapa[botao.getAttribute("href")];
     if (!itens) return;
     if (abertoPara === botao){ fechar(); return; }
@@ -6134,7 +6142,10 @@ html[data-tema="noite"] .foot .marca img.mono-dia,html[data-tema="noite"] .assin
       a.setAttribute("role","menuitem");
       a.style.transitionDelay = (i * 45) + "ms";
       var rotulo = document.createElement("span"); rotulo.textContent = item[0];
-      a.setAttribute("aria-label", item[0] === item[2] ? item[0] : item[2]);
+      var externo = /^https?:\/\//.test(item[1]);
+      a.setAttribute("aria-label", item[0] +
+        (item[2] && item[2] !== item[0] ? " \u2014 " + item[2] : "") +
+        (externo ? " (abre em nova aba)" : ""));
       a.appendChild(rotulo);
       a.addEventListener("click", fechar);
       painel.appendChild(a);
@@ -6150,6 +6161,10 @@ html[data-tema="noite"] .foot .marca img.mono-dia,html[data-tema="noite"] .assin
     }
     botoes.forEach(function(b){ b.setAttribute("aria-expanded", b === botao ? "true" : "false"); });
     abertoPara = botao;
+    if (focarPrimeiro){
+      var primeiroItem = painel.querySelector("a");
+      if (primeiroItem) primeiroItem.focus();
+    }
     requestAnimationFrame(function(){ painel.classList.add("aberta"); });
   }
   botoes.forEach(function(botao){
@@ -6158,14 +6173,41 @@ html[data-tema="noite"] .foot .marca img.mono-dia,html[data-tema="noite"] .assin
     botao.setAttribute("aria-expanded","false");
     botao.setAttribute("aria-controls","lista-fluida");
     botao.addEventListener("click", function(ev){ ev.preventDefault(); abrir(botao); });
+    botao.addEventListener("keydown", function(ev){
+      if (ev.key !== "ArrowDown") return;
+      ev.preventDefault();
+      if (abertoPara === botao){
+        var primeiroItem = painel.querySelector("a");
+        if (primeiroItem) primeiroItem.focus();
+      } else {
+        abrir(botao, true);
+      }
+    });
     if (window.matchMedia("(hover:hover) and (pointer:fine)").matches){
       botao.addEventListener("mouseenter", function(){ if (abertoPara !== botao) abrir(botao); });
     }
   });
+  painel.addEventListener("keydown", function(ev){
+    if (ev.key === "Tab"){ fechar(); return; }
+    var itensMenu = Array.prototype.slice.call(painel.querySelectorAll("a"));
+    var idxMenu = itensMenu.indexOf(document.activeElement);
+    if (idxMenu < 0) return;
+    var destinoMenu = null;
+    if (ev.key === "ArrowDown") destinoMenu = itensMenu[(idxMenu + 1) % itensMenu.length];
+    else if (ev.key === "ArrowUp") destinoMenu = itensMenu[(idxMenu - 1 + itensMenu.length) % itensMenu.length];
+    else if (ev.key === "Home") destinoMenu = itensMenu[0];
+    else if (ev.key === "End") destinoMenu = itensMenu[itensMenu.length - 1];
+    if (destinoMenu){ ev.preventDefault(); destinoMenu.focus(); }
+  });
   document.addEventListener("click", function(ev){
     if (abertoPara && !painel.contains(ev.target) && !ev.target.closest(".simbolos")) fechar();
   });
-  document.addEventListener("keydown", function(ev){ if (ev.key === "Escape") fechar(); });
+  document.addEventListener("keydown", function(ev){
+    if (ev.key !== "Escape" || !abertoPara) return;
+    var voltarPara = painel.contains(document.activeElement) ? abertoPara : null;
+    fechar();
+    if (voltarPara) voltarPara.focus();
+  });
   window.addEventListener("resize", fechar);
 })();
 </script>
