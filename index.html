@@ -5224,7 +5224,7 @@ html[data-tema="noite"] .foot .marca img.mono-dia,html[data-tema="noite"] .assin
       amz.href = livros[0][3]; amz.target = "_blank"; amz.rel = "noopener noreferrer";
       amz.setAttribute("aria-label",
         (livros[0][4] === "produto" ? "Ver " : "Buscar ") + livros[0][0] +
-        " na Amazon Brasil");
+        " na Amazon Brasil (abre em nova aba)");
       pl.appendChild(amz);
       if (livros.length > 1)
         pl.appendChild(document.createTextNode(
@@ -5239,7 +5239,7 @@ html[data-tema="noite"] .foot .marca img.mono-dia,html[data-tema="noite"] .assin
     acoes.appendChild(previa);
     var ler = el("a","pub-ler","Ler");
     ler.href = pub[3]; ler.target = "_blank"; ler.rel = "noopener noreferrer";
-    ler.setAttribute("aria-label","Ler " + pub[0] + " no Substack");
+    ler.setAttribute("aria-label","Ler " + pub[0] + " no Substack (abre em nova aba)");
     acoes.appendChild(ler);
     corpo.appendChild(acoes);
     art.appendChild(corpo);
@@ -5404,7 +5404,8 @@ html[data-tema="noite"] .foot .marca img.mono-dia,html[data-tema="noite"] .assin
           l[4] === "produto" ? "Amazon" : "Buscar");
         a.href = l[3]; a.target = "_blank"; a.rel = "noopener noreferrer";
         a.setAttribute("aria-label",
-          (l[4] === "produto" ? "Ver " : "Buscar ") + l[0] + " na Amazon Brasil");
+          (l[4] === "produto" ? "Ver " : "Buscar ") + l[0] +
+          " na Amazon Brasil (abre em nova aba)");
         linha.appendChild(a);
         caixa.appendChild(linha);
       });
@@ -5413,7 +5414,8 @@ html[data-tema="noite"] .foot .marca img.mono-dia,html[data-tema="noite"] .assin
     var acoes = el("div","previa-acoes");
     var ler = el("a","btn btn-solid","Ler");
     ler.href = pub[3]; ler.target = "_blank"; ler.rel = "noopener noreferrer";
-    ler.setAttribute("aria-label","Ler " + pub[0] + " completo no Substack");
+    ler.setAttribute("aria-label",
+      "Ler " + pub[0] + " completo no Substack (abre em nova aba)");
     acoes.appendChild(ler);
     corpo.appendChild(acoes);
     corpo.scrollTop = 0;
@@ -5801,7 +5803,12 @@ html[data-tema="noite"] .foot .marca img.mono-dia,html[data-tema="noite"] .assin
       if (tipo !== "substack" && !/^[A-Za-z0-9_-]{6,40}$/.test(id)) return;
       var cfg = EMBEDS[tipo](id);
       var frame = document.createElement("iframe");
-      frame.src = cfg.src; frame.title = cfg.titulo;
+      frame.src = cfg.src;
+      /* título do player nomeia a playlist, como o botão que o abriu */
+      var rotuloBtn = botao.getAttribute("aria-label") || "";
+      var nomePlaylist = rotuloBtn.replace(/^Tocar a playlist /, "").replace(/ aqui$/, "");
+      frame.title = nomePlaylist && nomePlaylist !== rotuloBtn
+        ? "Playlist " + nomePlaylist + " no Spotify" : cfg.titulo;
       frame.loading = "lazy";
       frame.setAttribute("allow",
         "autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture");
