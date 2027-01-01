@@ -2625,6 +2625,11 @@ html[data-tema="noite"] .foot .marca img.mono-dia,html[data-tema="noite"] .assin
 article[id]{scroll-margin-top:122px}
 @media(min-width:900px){article[id]{scroll-margin-top:76px}}
 </style>
+<style id="revisao-diaria-20270101">
+/* Revisão diária 01/01/2027: os dois destinos de âncora que não são section nem article — a pilha da Trajetória (div) e o Arquivo de imagens (details) — ganham a mesma margem de rolagem, para o topo não ficar sob o cabeçalho fixo ao saltar pelos cartões de Credenciais, pelo menu ou pela busca. */
+#trajetoria,#arquivo-imagens{scroll-margin-top:122px}
+@media(min-width:900px){#trajetoria,#arquivo-imagens{scroll-margin-top:76px}}
+</style>
 </head>
 <body>
 <a class="pular-conteudo" href="#conteudo">Pular</a>
@@ -3994,7 +3999,7 @@ article[id]{scroll-margin-top:122px}
         <a class="canal" id="canal-substack" href="https://eleodoro7.substack.com" target="_blank" rel="noopener noreferrer">
           <div class="topo"><span class="icone ic-sub"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v2.6H4zM4 8.2h16v2.6H4zM4 12.4h16V20l-8-4.4L4 20z"/></svg></span>
             <h3>Substack</h3></div>
-          <p>As Ponderações da semana, direto no seu e-mail.</p>
+          <p>As Ponderações, direto no seu e-mail, quando saírem.</p>
           <div class="rodape"><span class="handle">eleodoro7.substack.com</span><span class="ir">Assinar</span></div>
         </a>
         <a class="canal" href="https://www.instagram.com/johny_eleodoro/" target="_blank" rel="noopener noreferrer">
@@ -5243,6 +5248,7 @@ article[id]{scroll-margin-top:122px}
       var b = el("button","pub-tag" + (arq.tag === t ? " ativa" : ""), ({"reino de Deus":"Reino","espírito santo":"Espírito","leituras litúrgicas":"Leituras"}[t] || t));
       b.type = "button";
       b.setAttribute("aria-label","Filtrar o arquivo pela tag " + t);
+      b.setAttribute("aria-pressed", arq.tag === t ? "true" : "false");
       b.addEventListener("click", function(){ definirTag(arq.tag === t ? null : t, true); });
       caixaTags.appendChild(b);
     });
